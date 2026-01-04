@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const paymentSuccess = true;
+        const marks = 80;
+
+        function enroll(callback){
+            console.log("Course enrollment is in process...");
+
+            setTimeout(function payment(){
+                if(paymentSuccess){
+                    console.log("Payment successful!");
+                    callback();
+                }
+                else{
+                    console.log("Payment failed. Enrollment unsuccessful.");
+                }
+            }, 2000);
+        }
+
+        function progress(callback){
+            console.log("Course progress is being tracked...");
+            setTimeout(function(){
+                if(marks >= 80){
+                    console.log("You passed with " + marks + " marks!");
+                    callback();
+                }
+                else{
+                    console.log("You could not get enough marks to complete the course.");
+                }
+            }, 3000);
+        }
+
+        function getCertificate(){
+            console.log("Preparing your certificate...");
+            setTimeout(function(){
+                console.log("Congratulations! You have received your certificate.");
+            }, 2000);
+        }
+
+        enroll(function(){
+            progress(function(){
+                getCertificate();
+            });
+        });
+    </script>
+</body>
+</html>

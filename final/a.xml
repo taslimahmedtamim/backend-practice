@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<note private="true">
+    <from>Alice Smith (alice@example.com)</from>
+    <to>Robert Jones (roberto@example.com)</to>
+    <subject>Tomorrow's "Birthday Bash" event!</subject>
+    <message language="english">
+        Hey Bob, Don't forget to call me this weekend!
+    </message>
+</note> 

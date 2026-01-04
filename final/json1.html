@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo1"></p>
+    <p id="demo2"></p>
+    <script>
+        const obj = {name: "Alice", age: 25, city: "Wonderland"};
+        const myJSON = JSON.stringify(obj);
+        document.getElementById("demo1").innerHTML = myJSON;
+        // document.getElementById("demo").innerHTML = "name : " + obj.name;
+
+        const string = '{"name": "Alice", "age": 25, "city": "Wonderland"}';
+        const myJSON1 = JSON.parse(string);
+        // document.getElementById("demo2").innerHTML = myJSON1;
+        document.getElementById("demo2").innerHTML = "name : " + myJSON1.name + ", age : " + myJSON1.age + ", city : " + myJSON1.city;
+    </script>
+</body>
+</html>

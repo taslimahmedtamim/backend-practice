@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="load()">Click Here!</button>
+    <pre id="demo"></pre>
+    <p id = "tamim"></p>
+    <script>
+        function load(){
+            var ajax = new XMLHttpRequest();
+            ajax.open("GET", "studentInfo.xml", true);
+            ajax.onreadystatechange = function(){
+                if(this.status == 200 && this.readyState == 4){
+                    // Get the raw XML text
+                    var xmlText = this.responseText;
+                    // Display in the page (escape HTML entities)
+                    document.getElementById("demo").textContent = xmlText;
+
+                    var xml = this.responseXML;
+                    var name = xml.getElementsByTagName("name")[0].childNodes[0].nodeValue;
+                    var id = xml.getElementsByTagName("name")[0].getAttribute("id");
+                    var cgpa = xml.getElementsByTagName("cgpa")[0].childNodes[0].nodeValue;
+                    
+                    document.getElementById("tamim").innerHTML = "Name: " + name + "<br>ID: " + id + "<br>CGPA: " + cgpa;
+
+
+                }
+                else if(this.readyState == 4) {
+                    document.getElementById("demo").innerHTML = "Error loading XML document";
+                }
+            }
+            ajax.send();
+        }
+    </script>
+</body>
+</html>

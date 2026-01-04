@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Sum is :</h2>
+    <p id="demo"></p>
+    <script>
+        function calculator(a,b, callback){
+            var sum = a + b;
+            if(callback){
+                callback(sum);
+            }
+        }
+        function display(s){
+            document.getElementById("demo").innerHTML = s;
+        }
+        calculator(5,10,display);
+    </script>
+</body>
+</html>

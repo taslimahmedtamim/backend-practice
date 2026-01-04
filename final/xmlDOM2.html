@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="searchName" placeholder="Enter student name">
+    <button onclick="search()">Search</button>
+    <p id="result"></p>
+    
+    <script>
+        function search(){
+            var searchValue = document.getElementById("searchName").value.toLowerCase();
+            
+            var ajax = new XMLHttpRequest();
+            ajax.open("GET", "studentInfo.xml", true);
+            ajax.onreadystatechange = function(){
+                if(this.status == 200 && this.readyState == 4){
+                    var xml = this.responseXML;
+                    var students = xml.getElementsByTagName("student");
+                    var found = false;
+                    
+                    for(var i = 0; i < students.length; i++){
+                        var name = students[i].getElementsByTagName("name")[0].childNodes[0].nodeValue;
+                        
+                        if(name.toLowerCase() == searchValue){
+                            var id = students[i].getElementsByTagName("name")[0].getAttribute("id");
+                            var dept = students[i].getElementsByTagName("dept")[0].childNodes[0].nodeValue;
+                            var cgpa = students[i].getElementsByTagName("cgpa")[0].childNodes[0].nodeValue;
+                            
+                            document.getElementById("result").innerHTML = 
+                                "Name: " + name + "<br>" +
+                                "ID: " + id + "<br>" +
+                                "Department: " + dept + "<br>" +
+                                "CGPA: " + cgpa;
+                            found = true;
+                            break;
+                        }
+                    }
+                    
+                    if(!found){
+                        document.getElementById("result").innerHTML = "Student not found!";
+                    }
+                }
+            }
+            ajax.send();
+        }
+    </script>
+</body>
+</html>

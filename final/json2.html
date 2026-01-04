@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="load()">Click Here!</button>
+    <p id="demo"></p>
+    <p id="tamim"></p>
+    <script>
+      function load() {
+        var ajax = new XMLHttpRequest();
+        ajax.open("GET", "data.json", true);
+        ajax.send();
+        ajax.onload = function () {
+          if (this.status == 200 && this.readyState == 4) {
+            var json = JSON.parse(this.responseText);
+
+            // Show raw JSON
+            document.getElementById("demo").innerHTML = this.responseText;
+
+            // Show first user's data
+            document.getElementById("tamim").innerHTML =
+              "Username: " +
+              json[0].Username +
+              "<br>" +
+              "Password: " +
+              json[0].Password;
+          }
+        };
+      }
+    </script>
+  </body>
+</html>
